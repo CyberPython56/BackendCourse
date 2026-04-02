@@ -32,8 +32,11 @@ def generate_password():
 
 def load_passwords(file):
     global passwords
+    if not os.path.exists(file):
+        with open(file, 'w') as inf:
+            json.dump(passwords, inf)
     with open(file, mode='r') as inf:
-        if inf.readlines():
+        if os.path.getsize(file):
             passwords = json.load(inf)
 
 
