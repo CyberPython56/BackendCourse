@@ -74,6 +74,10 @@ def show_password():
 
 def new_password():
     service = input('\tВведите название сервиса, для которого нужно сгенерировать пароль: ')
+    if service.lower() in passwords.keys():
+        ans = input('\tДанный сервис уже есть в базе. Вы хотите сгенерировать новый пароль? (y/n): ')
+        if ans.strip() != 'y':
+            return
     password = generate_password()
     passwords[service] = password
     save_passwords(FILE)
@@ -83,9 +87,10 @@ def new_password():
 def menu():
     flag = True
     while flag:
-        print('Список команд:\n1 - посмотреть существующий пароль;\n2 - сгенерировать новый пароль;\n3 - выход.')
         while True:
+            print('\nМеню:\n1 - посмотреть существующий пароль;\n2 - сгенерировать новый пароль;\n3 - выход.')
             command = input('Введите номер команды (только число): ')
+            print()
             match command:
                 case '1':
                     show_password()
@@ -94,7 +99,6 @@ def menu():
                 case '3':
                     flag = False
                     break
-
 
 
 load_passwords(FILE)
